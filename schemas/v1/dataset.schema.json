@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentdelta.invalid/v1/dataset.schema.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.1.0"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "\\S"
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "$ref": "pair.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    }
+  },
+  "required": [
+    "version",
+    "notes",
+    "pairs"
+  ],
+  "additionalProperties": false
+}

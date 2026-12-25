@@ -1,0 +1,26 @@
+{
+  "revision": "draft",
+  "custodian_code": null,
+  "template_group": null,
+  "domain": null,
+  "contract": null,
+  "initial": null,
+  "ttl": null,
+  "probe": null,
+  "prefixes": [
+    null,
+    null
+  ],
+  "permissions": null,
+  "controlled_change": null,
+  "expected_effects_private": [
+    null,
+    null
+  ],
+  "rationales_private": [
+    null,
+    null
+  ],
+  "exclusion_rule": null,
+  "review_status": null
+}

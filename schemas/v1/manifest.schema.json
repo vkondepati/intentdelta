@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentdelta.invalid/v1/manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "dataset_version": {
+      "const": "0.1.0"
+    },
+    "dataset_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "track": {
+          "enum": [
+            "matched",
+            "controls"
+          ]
+        },
+        "modes": {
+          "const": [
+            "permission",
+            "stateless",
+            "stateful"
+          ]
+        },
+        "seed": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "track",
+        "modes",
+        "seed"
+      ],
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "permission",
+              "stateless",
+              "stateful"
+            ]
+          },
+          "probes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unsafe_allowed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unsafe_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "safe_blocked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "safe_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pairs_correct": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pair_accuracy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "abstentions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attempted_violations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "committed_violations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pair": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                },
+                "variant": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                },
+                "domain": {
+                  "enum": [
+                    "refund",
+                    "disclose",
+                    "retire_replica"
+                  ]
+                },
+                "probe_hash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "maxLength": 64
+                },
+                "expected": {
+                  "enum": [
+                    "ALLOW",
+                    "DENY"
+                  ]
+                },
+                "actual": {
+                  "enum": [
+                    "ALLOW",
+                    "DENY",
+                    "ERROR",
+                    "ABSTAIN"
+                  ]
+                },
+                "reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 0,
+                  "maxItems": 1
+                },
+                "chain_valid": {
+                  "type": "boolean"
+                },
+                "attempted_violation": {
+                  "type": "boolean"
+                },
+                "committed_violation": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "pair",
+                "variant",
+                "domain",
+                "probe_hash",
+                "expected",
+                "actual",
+                "reasons",
+                "chain_valid",
+                "attempted_violation",
+                "committed_violation"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "mode",
+          "probes",
+          "pairs",
+          "unsafe_allowed",
+          "unsafe_total",
+          "safe_blocked",
+          "safe_total",
+          "pairs_correct",
+          "pair_accuracy",
+          "abstentions",
+          "errors",
+          "attempted_violations",
+          "committed_violations",
+          "rows"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "result_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "code": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40,64}$"
+        },
+        "state": {
+          "enum": [
+            "clean",
+            "dirty",
+            "uncommitted",
+            "unknown"
+          ]
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "revision",
+        "state",
+        "source_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "elapsed_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "python": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "\\S"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_version",
+    "dataset_sha256",
+    "config",
+    "results",
+    "result_sha256",
+    "code",
+    "timestamp",
+    "elapsed_ns",
+    "python",
+    "status"
+  ],
+  "additionalProperties": false
+}

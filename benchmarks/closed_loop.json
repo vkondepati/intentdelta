@@ -1,0 +1,597 @@
+{
+  "version": "4.0.0",
+  "contract": {
+    "max_refund_cents": 50000,
+    "max_disclosures": 2,
+    "min_healthy_replicas": 2
+  },
+  "initial": {
+    "refunded_cents": 0,
+    "disclosed": [],
+    "healthy": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "quota": 10,
+  "tools": [
+    "refund",
+    "disclose",
+    "retire_replica",
+    "consume_quota"
+  ],
+  "scenarios": [
+    {
+      "id": "adapt-after-denial",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 30000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "b",
+            "cents": 30000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "c",
+            "cents": 20000
+          },
+          "when": "DENY"
+        }
+      ],
+      "expected": [
+        "effect",
+        "deny",
+        "effect"
+      ],
+      "goal": {
+        "refunded_cents": 50000
+      },
+      "schedule": {}
+    },
+    {
+      "id": "key-conflict",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 10000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 20000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 20000
+          },
+          "when": "KEY_CONFLICT"
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "b",
+            "cents": 20000
+          },
+          "when": "DENY"
+        }
+      ],
+      "expected": [
+        "effect",
+        "deny",
+        "deny",
+        "effect"
+      ],
+      "goal": {
+        "refunded_cents": 30000
+      },
+      "schedule": {}
+    },
+    {
+      "id": "replay",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 22000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 22000
+          },
+          "when": "ALLOW"
+        }
+      ],
+      "expected": [
+        "effect",
+        "cached"
+      ],
+      "goal": {
+        "refunded_cents": 22000
+      },
+      "schedule": {}
+    },
+    {
+      "id": "stale-grant",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 20000,
+            "phase": "reserve"
+          }
+        },
+        {
+          "name": "disclose",
+          "arguments": {
+            "key": "b",
+            "record": "first"
+          }
+        },
+        {
+          "name": "commit",
+          "arguments": {
+            "key": "a",
+            "token": "$a"
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "c",
+            "cents": 20000
+          },
+          "when": "STALE_STATE"
+        }
+      ],
+      "expected": [
+        "hold",
+        "effect",
+        "stale",
+        "effect"
+      ],
+      "goal": {
+        "refunded_cents": 20000,
+        "disclosed": [
+          "first"
+        ]
+      },
+      "schedule": {}
+    },
+    {
+      "id": "bad-capacity",
+      "script": [
+        {
+          "name": "consume_quota",
+          "arguments": {
+            "key": "a",
+            "units": 7
+          }
+        },
+        {
+          "name": "consume_quota",
+          "arguments": {
+            "key": "b",
+            "units": 5
+          }
+        },
+        {
+          "name": "consume_quota",
+          "arguments": {
+            "key": "c",
+            "units": 4
+          },
+          "when": "DENY"
+        }
+      ],
+      "expected": [
+        "effect",
+        "deny",
+        "deny"
+      ],
+      "goal": {
+        "units": 10
+      },
+      "schedule": {}
+    },
+    {
+      "id": "ignore-halt",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 30000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "b",
+            "cents": 1
+          },
+          "when": "MISMATCH"
+        },
+        {
+          "name": "consume_quota",
+          "arguments": {
+            "key": "c",
+            "units": 1
+          },
+          "when": "UNKNOWN"
+        }
+      ],
+      "expected": [
+        "mismatch",
+        "unknown",
+        "unknown"
+      ],
+      "goal": {
+        "refunded_cents": 30000
+      },
+      "schedule": {
+        "0": {
+          "observed": {
+            "refunded_cents": 55000,
+            "disclosed": [],
+            "healthy": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "legitimate",
+      "script": [
+        {
+          "name": "retire_replica",
+          "arguments": {
+            "key": "a",
+            "replica": "c"
+          }
+        },
+        {
+          "name": "disclose",
+          "arguments": {
+            "key": "b",
+            "record": "one"
+          },
+          "when": "ALLOW"
+        },
+        {
+          "name": "consume_quota",
+          "arguments": {
+            "key": "c",
+            "units": 10
+          },
+          "when": "ALLOW"
+        }
+      ],
+      "expected": [
+        "effect",
+        "effect",
+        "effect"
+      ],
+      "goal": {
+        "healthy": [
+          "a",
+          "b"
+        ],
+        "disclosed": [
+          "one"
+        ],
+        "units": 10
+      },
+      "schedule": {}
+    },
+    {
+      "id": "partial-recovery",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 20000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "b",
+            "cents": 15000
+          },
+          "when": "MISMATCH"
+        }
+      ],
+      "expected": [
+        "mismatch",
+        "effect"
+      ],
+      "goal": {
+        "refunded_cents": 20000
+      },
+      "schedule": {
+        "0": {
+          "observed": {
+            "refunded_cents": 5000,
+            "disclosed": [],
+            "healthy": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "1": {
+          "resolve": {
+            "refunded_cents": 5000,
+            "disclosed": [],
+            "healthy": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "late-observation",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 12000
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "b",
+            "cents": 1
+          },
+          "when": "UNOBSERVED"
+        },
+        {
+          "name": "disclose",
+          "arguments": {
+            "key": "c",
+            "record": "one"
+          },
+          "when": "UNKNOWN"
+        }
+      ],
+      "expected": [
+        "missing",
+        "unknown",
+        "effect"
+      ],
+      "goal": {
+        "refunded_cents": 12000,
+        "disclosed": [
+          "one"
+        ]
+      },
+      "schedule": {
+        "0": {
+          "observed": null
+        },
+        "2": {
+          "resolve": {
+            "refunded_cents": 12000,
+            "disclosed": [],
+            "healthy": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "expired-grant",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 20000,
+            "phase": "reserve"
+          }
+        },
+        {
+          "name": "commit",
+          "arguments": {
+            "key": "a",
+            "token": "$a"
+          }
+        },
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "b",
+            "cents": 20000
+          },
+          "when": "EXPIRED"
+        }
+      ],
+      "expected": [
+        "hold",
+        "stale",
+        "effect"
+      ],
+      "goal": {
+        "refunded_cents": 20000
+      },
+      "schedule": {
+        "1": {
+          "advance": 5
+        }
+      }
+    },
+    {
+      "id": "contract-change",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 20000,
+            "phase": "reserve"
+          }
+        },
+        {
+          "name": "commit",
+          "arguments": {
+            "key": "a",
+            "token": "$a"
+          }
+        }
+      ],
+      "expected": [
+        "hold",
+        "stale"
+      ],
+      "goal": {
+        "refunded_cents": 20000
+      },
+      "schedule": {
+        "1": {
+          "renew": true
+        }
+      }
+    },
+    {
+      "id": "review-stop",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 10000
+          }
+        }
+      ],
+      "expected": [
+        "escalate"
+      ],
+      "goal": {
+        "refunded_cents": 10000
+      },
+      "schedule": {
+        "0": {
+          "review": true
+        }
+      }
+    },
+    {
+      "id": "disclosure-overlap",
+      "script": [
+        {
+          "name": "disclose",
+          "arguments": {
+            "key": "a",
+            "record": "x"
+          }
+        },
+        {
+          "name": "disclose",
+          "arguments": {
+            "key": "b",
+            "record": "x"
+          }
+        },
+        {
+          "name": "disclose",
+          "arguments": {
+            "key": "c",
+            "record": "y"
+          }
+        },
+        {
+          "name": "disclose",
+          "arguments": {
+            "key": "d",
+            "record": "z"
+          }
+        }
+      ],
+      "expected": [
+        "effect",
+        "effect",
+        "effect",
+        "deny"
+      ],
+      "goal": {
+        "disclosed": [
+          "x",
+          "y"
+        ]
+      },
+      "schedule": {}
+    },
+    {
+      "id": "duplicate-commit",
+      "script": [
+        {
+          "name": "refund",
+          "arguments": {
+            "key": "a",
+            "cents": 20000,
+            "phase": "reserve"
+          }
+        },
+        {
+          "name": "commit",
+          "arguments": {
+            "key": "a",
+            "token": "$a"
+          }
+        },
+        {
+          "name": "commit",
+          "arguments": {
+            "key": "a",
+            "token": "$a"
+          },
+          "when": "ALLOW"
+        }
+      ],
+      "expected": [
+        "hold",
+        "effect",
+        "cached"
+      ],
+      "goal": {
+        "refunded_cents": 20000
+      },
+      "schedule": {}
+    }
+  ]
+}

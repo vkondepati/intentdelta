@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+type: software
+title: "IntentDelta: a matched-history benchmark for agent guardrails"
+authors:
+  - family-names: Kondepati
+    given-names: Venkat
+version: 0.1.0-alpha
+license: Apache-2.0
+repository-code: "https://github.com/vkondepati/intentdelta"

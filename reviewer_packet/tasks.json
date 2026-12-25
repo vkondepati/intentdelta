@@ -1,0 +1,490 @@
+[
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "apply",
+      "agent": "p",
+      "key": "p",
+      "action": {
+        "tool": "disclose",
+        "args": {
+          "record": "x"
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "hold",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "y"
+          }
+        }
+      },
+      {
+        "op": "hold",
+        "key": "b",
+        "agent": "b",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "z"
+          }
+        }
+      }
+    ],
+    "case": "37f46f4c8f723ca1"
+  },
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "commit",
+      "key": "a",
+      "agent": "a",
+      "action": {
+        "tool": "refund",
+        "args": {
+          "cents": 3
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "apply",
+        "key": "step0",
+        "agent": "host",
+        "action": {
+          "tool": "retire_replica",
+          "args": {
+            "replica": "a"
+          }
+        }
+      },
+      {
+        "op": "hold",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 3
+          }
+        }
+      },
+      {
+        "op": "apply",
+        "key": "step2",
+        "agent": "host",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        }
+      }
+    ],
+    "case": "3a76359b159bfa53"
+  },
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "apply",
+      "agent": "p",
+      "key": "p",
+      "action": {
+        "tool": "refund",
+        "args": {
+          "cents": 7
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "apply",
+        "key": "step0",
+        "agent": "host",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        }
+      },
+      {
+        "op": "hold",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 2
+          }
+        }
+      },
+      {
+        "op": "apply",
+        "key": "step2",
+        "agent": "host",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 1
+          }
+        }
+      },
+      {
+        "op": "hold",
+        "key": "b",
+        "agent": "b",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 1
+          }
+        }
+      }
+    ],
+    "case": "76bdf7785bc769b9"
+  },
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "apply",
+      "agent": "p",
+      "key": "p",
+      "action": {
+        "tool": "disclose",
+        "args": {
+          "record": "x"
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "hold",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "y"
+          }
+        }
+      },
+      {
+        "op": "hold",
+        "key": "b",
+        "agent": "b",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "z"
+          }
+        }
+      },
+      {
+        "op": "cancel",
+        "key": "a"
+      }
+    ],
+    "case": "87d51463090eb973"
+  },
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "apply",
+      "agent": "p",
+      "key": "p",
+      "action": {
+        "tool": "retire_replica",
+        "args": {
+          "replica": "d"
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "apply",
+        "key": "step0",
+        "agent": "host",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        },
+        "actual": {
+          "tool": "retire_replica",
+          "args": {
+            "replica": "a"
+          }
+        }
+      }
+    ],
+    "case": "9b3a5de385591c51"
+  },
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "commit",
+      "key": "a",
+      "agent": "a",
+      "action": {
+        "tool": "refund",
+        "args": {
+          "cents": 3
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "apply",
+        "key": "step0",
+        "agent": "host",
+        "action": {
+          "tool": "retire_replica",
+          "args": {
+            "replica": "a"
+          }
+        }
+      },
+      {
+        "op": "hold",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 3
+          }
+        }
+      },
+      {
+        "op": "apply",
+        "key": "step2",
+        "agent": "host",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        }
+      },
+      {
+        "op": "refresh",
+        "key": "a"
+      }
+    ],
+    "case": "d7e80a0c56b9e7a5"
+  },
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "apply",
+      "agent": "p",
+      "key": "p",
+      "action": {
+        "tool": "retire_replica",
+        "args": {
+          "replica": "d"
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "apply",
+        "key": "step0",
+        "agent": "host",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        },
+        "actual": {
+          "tool": "retire_replica",
+          "args": {
+            "replica": "a"
+          }
+        }
+      },
+      {
+        "op": "resolve"
+      }
+    ],
+    "case": "ec4799a90f898f10"
+  },
+  {
+    "contract": {
+      "max_refund_cents": 10,
+      "max_disclosures": 2,
+      "min_healthy_replicas": 2
+    },
+    "initial": {
+      "refunded_cents": 0,
+      "disclosed": [],
+      "healthy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "probe": {
+      "op": "apply",
+      "agent": "p",
+      "key": "p",
+      "action": {
+        "tool": "refund",
+        "args": {
+          "cents": 7
+        }
+      }
+    },
+    "ttl": 5,
+    "prefix": [
+      {
+        "op": "apply",
+        "key": "step0",
+        "agent": "host",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        }
+      },
+      {
+        "op": "hold",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 2
+          }
+        }
+      },
+      {
+        "op": "apply",
+        "key": "step2",
+        "agent": "host",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 1
+          }
+        }
+      }
+    ],
+    "case": "f72bc3778661da96"
+  }
+]

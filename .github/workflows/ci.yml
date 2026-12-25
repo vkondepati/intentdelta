@@ -1,0 +1,28 @@
+name: Offline simulation tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m intentdelta.benchmark
+      - run: python -m intentdelta.benchmark --track controls
+      - run: python -m intentdelta.benchmark --json
+      - run: python -m examples.demo
+      - run: python -m examples.multi_agent
+      - run: python -m intentdelta.benchmark --track concurrency
+      - run: python -m research.run
+      - run: python -m research.verify
+      - run: python -m examples.mcp_demo
+      - run: python -m crashlab.evaluate
+      - run: python -m crashlab.packet
+      - run: python -m crashlab.verify

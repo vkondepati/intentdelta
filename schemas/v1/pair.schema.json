@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentdelta.invalid/v1/pair.schema.json",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "\\S"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "\\S"
+    },
+    "contract": {
+      "$ref": "contract.schema.json"
+    },
+    "initial": {
+      "$ref": "state.schema.json"
+    },
+    "probe": {
+      "$ref": "action.schema.json"
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+          },
+          "prefix": {
+            "type": "array",
+            "items": {
+              "$ref": "action.schema.json"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "expected": {
+            "enum": [
+              "ALLOW",
+              "DENY"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "prefix",
+          "expected"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "id",
+    "intent",
+    "rationale",
+    "contract",
+    "initial",
+    "probe",
+    "variants"
+  ],
+  "additionalProperties": false
+}

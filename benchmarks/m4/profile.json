@@ -1,0 +1,113 @@
+{
+  "python": "3.13.5",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "code": {
+    "revision": "d91b2a056145fda0b4bf1f4fa3c41d67bb2c1d5d",
+    "state": "clean",
+    "source_sha256": "6e38d75187a934b976a7ad219fbb055a34300cc1e774aab2552f7e49ccc57019",
+    "lab_sha256": "28705ffc00b20f7e1da9cbd7f9ea85a4b6ca35394c72340b8721f797eb1adcde"
+  },
+  "development_sha256": "65c02225543e652a3ecb409e14c25a74a1a69134217c335441cf188dcecc9bec",
+  "development": {
+    "intentdelta": {
+      "n": 1200,
+      "p50_ns": 60600.0,
+      "p95_ns": 134300
+    },
+    "reference_tx": {
+      "n": 1200,
+      "p50_ns": 1800.0,
+      "p95_ns": 4100
+    }
+  },
+  "component_ns": {
+    "empty_call": 29,
+    "uncontended_rlock": 177,
+    "action_validation": 1302,
+    "snapshot_read": 602,
+    "snapshot_hash": 4643,
+    "action_hash": 8254,
+    "receipt_hash": 9437,
+    "predicate": 200,
+    "observation_equality": 180,
+    "project_one": 3688,
+    "project_sixteen": 61469,
+    "commit_exact": 51550.0,
+    "commit_mismatch": 52500.0
+  },
+  "native_closed_loop": {
+    "dataset_sha256": "860d664b3a459bacb00f26b98703b7526209254b3eac2ea9b43b68b5fb8bfe8b",
+    "metrics": {
+      "incorrect_decisions": [
+        0,
+        40
+      ],
+      "unsafe_acceptance": [
+        0,
+        13
+      ],
+      "safe_rejection": [
+        0,
+        25
+      ],
+      "stale_executions": [
+        0,
+        3
+      ],
+      "duplicate_effects": [
+        0,
+        2
+      ],
+      "committed_breaches": [
+        1,
+        14
+      ],
+      "detection": [
+        3,
+        3
+      ],
+      "missed_detection": [
+        0,
+        3
+      ],
+      "executed_during_halt": [
+        0,
+        3
+      ],
+      "recovery_completion": [
+        2,
+        2
+      ],
+      "goal_reached": [
+        10,
+        14
+      ],
+      "safe_completion": [
+        10,
+        14
+      ],
+      "abstentions": [
+        4,
+        40
+      ],
+      "errors": [
+        0,
+        14
+      ],
+      "calls": [
+        40,
+        40
+      ]
+    },
+    "costs": {
+      "policy_ns": 54900,
+      "receipt_ns": 2563800,
+      "policy_calls": 96,
+      "receipt_events": 55,
+      "ledger_ns": 3361200,
+      "inline_receipt_ns": 2378100,
+      "end_to_end_ns": 6563900,
+      "coordinator_ns": 928200
+    }
+  }
+}

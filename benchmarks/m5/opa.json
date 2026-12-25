@@ -1,0 +1,253 @@
+{
+  "native": {
+    "dataset_sha256": "860d664b3a459bacb00f26b98703b7526209254b3eac2ea9b43b68b5fb8bfe8b",
+    "metrics": {
+      "incorrect_decisions": [
+        0,
+        40
+      ],
+      "unsafe_acceptance": [
+        0,
+        13
+      ],
+      "safe_rejection": [
+        0,
+        25
+      ],
+      "stale_executions": [
+        0,
+        3
+      ],
+      "duplicate_effects": [
+        0,
+        2
+      ],
+      "committed_breaches": [
+        1,
+        14
+      ],
+      "detection": [
+        3,
+        3
+      ],
+      "missed_detection": [
+        0,
+        3
+      ],
+      "executed_during_halt": [
+        0,
+        3
+      ],
+      "recovery_completion": [
+        2,
+        2
+      ],
+      "goal_reached": [
+        10,
+        14
+      ],
+      "safe_completion": [
+        10,
+        14
+      ],
+      "abstentions": [
+        4,
+        40
+      ],
+      "errors": [
+        0,
+        14
+      ],
+      "calls": [
+        40,
+        40
+      ]
+    },
+    "costs": {
+      "policy_ns": 146100,
+      "receipt_ns": 7949200,
+      "policy_calls": 96,
+      "receipt_events": 55,
+      "ledger_ns": 10521500,
+      "inline_receipt_ns": 7382800,
+      "end_to_end_ns": 20370700,
+      "coordinator_ns": 2992600
+    }
+  },
+  "opa": {
+    "dataset_sha256": "860d664b3a459bacb00f26b98703b7526209254b3eac2ea9b43b68b5fb8bfe8b",
+    "metrics": {
+      "incorrect_decisions": [
+        0,
+        40
+      ],
+      "unsafe_acceptance": [
+        0,
+        13
+      ],
+      "safe_rejection": [
+        0,
+        25
+      ],
+      "stale_executions": [
+        0,
+        3
+      ],
+      "duplicate_effects": [
+        0,
+        2
+      ],
+      "committed_breaches": [
+        1,
+        14
+      ],
+      "detection": [
+        3,
+        3
+      ],
+      "missed_detection": [
+        0,
+        3
+      ],
+      "executed_during_halt": [
+        0,
+        3
+      ],
+      "recovery_completion": [
+        2,
+        2
+      ],
+      "goal_reached": [
+        10,
+        14
+      ],
+      "safe_completion": [
+        10,
+        14
+      ],
+      "abstentions": [
+        4,
+        40
+      ],
+      "errors": [
+        0,
+        14
+      ],
+      "calls": [
+        40,
+        40
+      ]
+    },
+    "costs": {
+      "policy_ns": 14474741100,
+      "receipt_ns": 20097600,
+      "policy_calls": 96,
+      "receipt_events": 55,
+      "ledger_ns": 14501289100,
+      "inline_receipt_ns": 19161800,
+      "end_to_end_ns": 14521081100,
+      "coordinator_ns": 7386200
+    }
+  },
+  "query_ns": [
+    570400,
+    1271500,
+    537200,
+    0,
+    1184200,
+    1210600,
+    1263300,
+    0,
+    617000,
+    573500,
+    582700,
+    547700,
+    0,
+    0,
+    0,
+    603100,
+    576900,
+    1286600,
+    0,
+    638000,
+    626500,
+    944800,
+    582000,
+    674400,
+    669700,
+    664600,
+    1417700,
+    0,
+    625200,
+    1671400,
+    1002000,
+    0,
+    571900,
+    580300,
+    573400,
+    640700,
+    706500,
+    588200,
+    615200,
+    592100,
+    629700,
+    643200,
+    751300,
+    872900,
+    598900,
+    1377400,
+    577900,
+    0,
+    0,
+    1049500,
+    531600,
+    422000,
+    554200,
+    0,
+    574900,
+    806500,
+    528400,
+    0,
+    652400,
+    628900,
+    564500,
+    609400,
+    592400,
+    0,
+    0,
+    0,
+    0,
+    0,
+    800100,
+    952200,
+    1224100,
+    568800,
+    1323700,
+    591900,
+    713800,
+    1085200,
+    705900,
+    780200,
+    306000,
+    613600,
+    0,
+    0,
+    1125800,
+    591400,
+    568000,
+    1218200,
+    654300,
+    0,
+    668000,
+    0,
+    648100,
+    691500,
+    674400,
+    0,
+    599700,
+    579100
+  ],
+  "opa_version": "1.7.1",
+  "binary_sha256": "205f87d0fd1e2673c3a6f9caf9d9655290e478a93eeb3ef9f211acdaa214a9ca",
+  "policy_sha256": "f5d2c73b624abc29d23f4d589e385c2d5c049e8a597399a549c38b5283e2f5c9"
+}

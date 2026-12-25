@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentdelta.invalid/v2/receipt.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "transaction_id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+    },
+    "agent_id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+    },
+    "action": {
+      "$ref": "../v1/action.schema.json"
+    },
+    "action_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "contract_id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+    },
+    "contract_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "contract_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "snapshot_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "current_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "current_contract_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reserved_resources": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "cents": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "cents"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "replica": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "replica"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "predicted": {
+      "anyOf": [
+        {
+          "$ref": "../v1/state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed": {
+      "anyOf": [
+        {
+          "$ref": "../v1/state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "RESERVED",
+        "COMMITTED",
+        "ABORTED",
+        "EXPIRED",
+        "RECONCILIATION_REQUIRED",
+        "RESOLVED"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "ESCALATE",
+        "UNKNOWN"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+    },
+    "commit_outcome": {
+      "enum": [
+        "NONE",
+        "MATCH",
+        "MISMATCH",
+        "UNOBSERVED",
+        "RESOLVED"
+      ]
+    },
+    "previous_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "receipt_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    }
+  },
+  "required": [
+    "schema_version",
+    "seq",
+    "transaction_id",
+    "agent_id",
+    "idempotency_key",
+    "action",
+    "action_hash",
+    "contract_id",
+    "contract_version",
+    "contract_hash",
+    "state_version",
+    "snapshot_digest",
+    "current_version",
+    "current_contract_version",
+    "tick",
+    "expires_at",
+    "reserved_resources",
+    "predicted",
+    "observed",
+    "status",
+    "decision",
+    "reason",
+    "commit_outcome",
+    "previous_hash",
+    "receipt_hash"
+  ],
+  "additionalProperties": false
+}

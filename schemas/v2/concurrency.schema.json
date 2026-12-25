@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentdelta.invalid/v2/concurrency.schema.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "2.0.0"
+    },
+    "track": {
+      "const": "concurrency"
+    },
+    "contract": {
+      "$ref": "../v1/contract.schema.json"
+    },
+    "initial": {
+      "$ref": "../v1/state.schema.json"
+    },
+    "ttl": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "const": "reserve"
+                    },
+                    "id": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                    },
+                    "agent": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                    },
+                    "key": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                    },
+                    "action": {
+                      "$ref": "../v1/action.schema.json"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "id",
+                    "agent",
+                    "key",
+                    "action"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "const": "commit"
+                    },
+                    "id": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                    },
+                    "challenge": {
+                      "enum": [
+                        "stale",
+                        "duplicate"
+                      ]
+                    },
+                    "observed": {
+                      "$ref": "../v1/state.schema.json"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "cancel",
+                        "refresh"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "const": "replace"
+                    },
+                    "contract": {
+                      "$ref": "../v1/contract.schema.json"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "contract"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "const": "advance"
+                    },
+                    "ticks": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "ticks"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "goal": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+            },
+            "minItems": 1,
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "id",
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 128
+    }
+  },
+  "required": [
+    "version",
+    "track",
+    "contract",
+    "initial",
+    "ttl",
+    "scenarios"
+  ],
+  "additionalProperties": false
+}

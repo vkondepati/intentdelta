@@ -1,0 +1,2 @@
+# Security
+This is a research simulator, not a production security boundary. Do not use live credentials, payments, infrastructure, customer records or sensitive data. Report security issues through [GitHub private vulnerability reporting](https://github.com/vkondepati/intentdelta/security/advisories/new). Do not open a public issue or publish sensitive payloads. See docs/SPECIFICATION.md for the threat model.

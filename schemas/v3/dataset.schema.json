@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentdelta.invalid/v3/dataset.schema.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "3.0.0"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "controls",
+        "review"
+      ]
+    },
+    "ttl": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+          },
+          "domain": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+          },
+          "family": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+          },
+          "difficulty": {
+            "enum": [
+              "short",
+              "composed"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "contract": {
+            "$ref": "../v1/contract.schema.json"
+          },
+          "initial": {
+            "$ref": "../v1/state.schema.json"
+          },
+          "probe": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "enum": [
+                  "apply",
+                  "commit"
+                ]
+              },
+              "agent": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+              },
+              "key": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+              },
+              "action": {
+                "$ref": "../v1/action.schema.json"
+              }
+            },
+            "required": [
+              "op",
+              "agent",
+              "key",
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          "prefixes": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "const": "apply"
+                      },
+                      "agent": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                      },
+                      "key": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                      },
+                      "action": {
+                        "$ref": "../v1/action.schema.json"
+                      },
+                      "actual": {
+                        "$ref": "../v1/action.schema.json"
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "agent",
+                      "key",
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "const": "hold"
+                      },
+                      "agent": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                      },
+                      "key": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                      },
+                      "action": {
+                        "$ref": "../v1/action.schema.json"
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "agent",
+                      "key",
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "enum": [
+                          "cancel",
+                          "refresh",
+                          "commit"
+                        ]
+                      },
+                      "key": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(?![\\s\\S])"
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "key"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "enum": [
+                          "renew",
+                          "resolve"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "op"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "const": "advance"
+                      },
+                      "ticks": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "ticks"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "expected": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ALLOW",
+                "BLOCK"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "id",
+          "domain",
+          "family",
+          "difficulty",
+          "rationale",
+          "provenance",
+          "contract",
+          "initial",
+          "probe",
+          "prefixes",
+          "expected"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 512
+    }
+  },
+  "required": [
+    "version",
+    "split",
+    "ttl",
+    "pairs"
+  ],
+  "additionalProperties": false
+}

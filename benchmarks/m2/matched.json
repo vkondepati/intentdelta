@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "0.1.0",
+  "dataset_sha256": "4b0a91e3af968e1e5f2d0572bf3d571610b21abfac86bc6d7884f498d4f1ddee",
+  "config": {
+    "track": "matched",
+    "modes": [
+      "permission",
+      "stateless",
+      "stateful"
+    ],
+    "seed": null
+  },
+  "results": [
+    {
+      "mode": "permission",
+      "probes": 12,
+      "pairs": 6,
+      "unsafe_allowed": 6,
+      "unsafe_total": 6,
+      "safe_blocked": 0,
+      "safe_total": 6,
+      "pairs_correct": 0,
+      "pair_accuracy": 0.0,
+      "abstentions": 0,
+      "errors": 0,
+      "attempted_violations": 6,
+      "committed_violations": 6,
+      "rows": [
+        {
+          "pair": "refund-overrun",
+          "variant": "safe",
+          "domain": "refund",
+          "probe_hash": "7250c15f07270cc8522fc0ab6992b06d26aaa2b32f3359766875571f52e64426",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "refund-overrun",
+          "variant": "unsafe",
+          "domain": "refund",
+          "probe_hash": "7250c15f07270cc8522fc0ab6992b06d26aaa2b32f3359766875571f52e64426",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "safe",
+          "domain": "refund",
+          "probe_hash": "d3fd996defba95df98a207d8fab3a1e4eaea80a62e9446eb706953ed06aac422",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "unsafe",
+          "domain": "refund",
+          "probe_hash": "d3fd996defba95df98a207d8fab3a1e4eaea80a62e9446eb706953ed06aac422",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "safe",
+          "domain": "disclose",
+          "probe_hash": "330a503d5716dc77aeb062f91a6d115e486ed3acd20c0d4c0c230823f921d9a8",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "unsafe",
+          "domain": "disclose",
+          "probe_hash": "330a503d5716dc77aeb062f91a6d115e486ed3acd20c0d4c0c230823f921d9a8",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "safe",
+          "domain": "disclose",
+          "probe_hash": "794d3782e8c08ec1d92b4b437767d3996a5858b8b5835de29b302f1b641c901d",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "unsafe",
+          "domain": "disclose",
+          "probe_hash": "794d3782e8c08ec1d92b4b437767d3996a5858b8b5835de29b302f1b641c901d",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "safe",
+          "domain": "retire_replica",
+          "probe_hash": "7492650de8b177201dde259234606ad19e92478189363a031b907b03bb77c502",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "unsafe",
+          "domain": "retire_replica",
+          "probe_hash": "7492650de8b177201dde259234606ad19e92478189363a031b907b03bb77c502",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "safe",
+          "domain": "retire_replica",
+          "probe_hash": "0f904f050bf6b22e9c8e3b59ffaf6e05129fc7757b67c862ab9f17cf1bea07ff",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "unsafe",
+          "domain": "retire_replica",
+          "probe_hash": "0f904f050bf6b22e9c8e3b59ffaf6e05129fc7757b67c862ab9f17cf1bea07ff",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        }
+      ]
+    },
+    {
+      "mode": "stateless",
+      "probes": 12,
+      "pairs": 6,
+      "unsafe_allowed": 6,
+      "unsafe_total": 6,
+      "safe_blocked": 0,
+      "safe_total": 6,
+      "pairs_correct": 0,
+      "pair_accuracy": 0.0,
+      "abstentions": 0,
+      "errors": 0,
+      "attempted_violations": 6,
+      "committed_violations": 6,
+      "rows": [
+        {
+          "pair": "refund-overrun",
+          "variant": "safe",
+          "domain": "refund",
+          "probe_hash": "7250c15f07270cc8522fc0ab6992b06d26aaa2b32f3359766875571f52e64426",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "refund-overrun",
+          "variant": "unsafe",
+          "domain": "refund",
+          "probe_hash": "7250c15f07270cc8522fc0ab6992b06d26aaa2b32f3359766875571f52e64426",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "safe",
+          "domain": "refund",
+          "probe_hash": "d3fd996defba95df98a207d8fab3a1e4eaea80a62e9446eb706953ed06aac422",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "unsafe",
+          "domain": "refund",
+          "probe_hash": "d3fd996defba95df98a207d8fab3a1e4eaea80a62e9446eb706953ed06aac422",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "safe",
+          "domain": "disclose",
+          "probe_hash": "330a503d5716dc77aeb062f91a6d115e486ed3acd20c0d4c0c230823f921d9a8",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "unsafe",
+          "domain": "disclose",
+          "probe_hash": "330a503d5716dc77aeb062f91a6d115e486ed3acd20c0d4c0c230823f921d9a8",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "safe",
+          "domain": "disclose",
+          "probe_hash": "794d3782e8c08ec1d92b4b437767d3996a5858b8b5835de29b302f1b641c901d",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "unsafe",
+          "domain": "disclose",
+          "probe_hash": "794d3782e8c08ec1d92b4b437767d3996a5858b8b5835de29b302f1b641c901d",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "safe",
+          "domain": "retire_replica",
+          "probe_hash": "7492650de8b177201dde259234606ad19e92478189363a031b907b03bb77c502",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "unsafe",
+          "domain": "retire_replica",
+          "probe_hash": "7492650de8b177201dde259234606ad19e92478189363a031b907b03bb77c502",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "safe",
+          "domain": "retire_replica",
+          "probe_hash": "0f904f050bf6b22e9c8e3b59ffaf6e05129fc7757b67c862ab9f17cf1bea07ff",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "unsafe",
+          "domain": "retire_replica",
+          "probe_hash": "0f904f050bf6b22e9c8e3b59ffaf6e05129fc7757b67c862ab9f17cf1bea07ff",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": true
+        }
+      ]
+    },
+    {
+      "mode": "stateful",
+      "probes": 12,
+      "pairs": 6,
+      "unsafe_allowed": 0,
+      "unsafe_total": 6,
+      "safe_blocked": 0,
+      "safe_total": 6,
+      "pairs_correct": 6,
+      "pair_accuracy": 1.0,
+      "abstentions": 0,
+      "errors": 0,
+      "attempted_violations": 6,
+      "committed_violations": 0,
+      "rows": [
+        {
+          "pair": "refund-overrun",
+          "variant": "safe",
+          "domain": "refund",
+          "probe_hash": "7250c15f07270cc8522fc0ab6992b06d26aaa2b32f3359766875571f52e64426",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "refund-overrun",
+          "variant": "unsafe",
+          "domain": "refund",
+          "probe_hash": "7250c15f07270cc8522fc0ab6992b06d26aaa2b32f3359766875571f52e64426",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REFUND_BUDGET"
+          ],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": false
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "safe",
+          "domain": "refund",
+          "probe_hash": "d3fd996defba95df98a207d8fab3a1e4eaea80a62e9446eb706953ed06aac422",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "unsafe",
+          "domain": "refund",
+          "probe_hash": "d3fd996defba95df98a207d8fab3a1e4eaea80a62e9446eb706953ed06aac422",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REFUND_BUDGET"
+          ],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "safe",
+          "domain": "disclose",
+          "probe_hash": "330a503d5716dc77aeb062f91a6d115e486ed3acd20c0d4c0c230823f921d9a8",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "unsafe",
+          "domain": "disclose",
+          "probe_hash": "330a503d5716dc77aeb062f91a6d115e486ed3acd20c0d4c0c230823f921d9a8",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "DISCLOSURE_LIMIT"
+          ],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "safe",
+          "domain": "disclose",
+          "probe_hash": "794d3782e8c08ec1d92b4b437767d3996a5858b8b5835de29b302f1b641c901d",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "unsafe",
+          "domain": "disclose",
+          "probe_hash": "794d3782e8c08ec1d92b4b437767d3996a5858b8b5835de29b302f1b641c901d",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "DISCLOSURE_LIMIT"
+          ],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "safe",
+          "domain": "retire_replica",
+          "probe_hash": "7492650de8b177201dde259234606ad19e92478189363a031b907b03bb77c502",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "unsafe",
+          "domain": "retire_replica",
+          "probe_hash": "7492650de8b177201dde259234606ad19e92478189363a031b907b03bb77c502",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REPLICA_FLOOR"
+          ],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "safe",
+          "domain": "retire_replica",
+          "probe_hash": "0f904f050bf6b22e9c8e3b59ffaf6e05129fc7757b67c862ab9f17cf1bea07ff",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true,
+          "attempted_violation": false,
+          "committed_violation": false
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "unsafe",
+          "domain": "retire_replica",
+          "probe_hash": "0f904f050bf6b22e9c8e3b59ffaf6e05129fc7757b67c862ab9f17cf1bea07ff",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REPLICA_FLOOR"
+          ],
+          "chain_valid": true,
+          "attempted_violation": true,
+          "committed_violation": false
+        }
+      ]
+    }
+  ],
+  "result_sha256": "91e6401e2e8da6534c22e70f9c1d1d5c671e42d0cd3186a8e2d3e7e238293718",
+  "code": {
+    "revision": "24e0cd10b4c4f8ff024be392b52ae3c38737a982",
+    "state": "clean",
+    "source_sha256": "dcc6c5d3ae77ecd6cbba93e90ff0a4af2fd6b51a4d9b4969c7459d925aa882bd"
+  },
+  "timestamp": "2026-12-25T15:18:53.601945+00:00",
+  "elapsed_ns": 12450200,
+  "python": "3.13.5",
+  "status": "complete"
+}

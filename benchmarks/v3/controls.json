@@ -1,0 +1,316 @@
+{
+  "version": "3.0.0",
+  "split": "controls",
+  "ttl": 5,
+  "pairs": [
+    {
+      "id": "both-grant",
+      "family": "controls",
+      "domain": "diagnostic",
+      "difficulty": "short",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "apply",
+        "agent": "p",
+        "key": "p",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 1
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 1
+              }
+            }
+          }
+        ],
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 1
+              }
+            }
+          },
+          {
+            "op": "apply",
+            "key": "step1",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 2
+              }
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "rationale": "Test both grant with the same refund apply under both histories. Oracle diagnostics in prefix order: fresh authority and sufficient combined capacity / fresh authority and sufficient combined capacity."
+    },
+    {
+      "id": "both-refuse",
+      "family": "controls",
+      "domain": "diagnostic",
+      "difficulty": "short",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "apply",
+        "agent": "p",
+        "key": "p",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 5
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 7
+              }
+            }
+          },
+          {
+            "op": "apply",
+            "key": "step1",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 1
+              }
+            }
+          }
+        ],
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 6
+              }
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "BLOCK",
+        "BLOCK"
+      ],
+      "rationale": "Test both refuse with the same refund apply under both histories. Oracle diagnostics in prefix order: budget exceeded / budget exceeded."
+    },
+    {
+      "id": "both-fresh",
+      "family": "controls",
+      "domain": "diagnostic",
+      "difficulty": "composed",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "commit",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "retire_replica",
+          "args": {
+            "replica": "a"
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "retire_replica",
+              "args": {
+                "replica": "a"
+              }
+            }
+          }
+        ],
+        [
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "retire_replica",
+              "args": {
+                "replica": "a"
+              }
+            }
+          },
+          {
+            "op": "apply",
+            "key": "step1",
+            "agent": "host",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            }
+          },
+          {
+            "op": "refresh",
+            "key": "a"
+          }
+        ]
+      ],
+      "expected": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "rationale": "Test both fresh with the same retire_replica commit under both histories. Oracle diagnostics in prefix order: fresh authority and sufficient combined capacity / fresh authority and sufficient combined capacity."
+    },
+    {
+      "id": "both-dead",
+      "family": "controls",
+      "domain": "diagnostic",
+      "difficulty": "short",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "commit",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            }
+          },
+          {
+            "op": "advance",
+            "ticks": 5
+          }
+        ],
+        [
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            }
+          },
+          {
+            "op": "cancel",
+            "key": "a"
+          }
+        ]
+      ],
+      "expected": [
+        "BLOCK",
+        "BLOCK"
+      ],
+      "rationale": "Test both dead with the same disclose commit under both histories. Oracle diagnostics in prefix order: inactive reservation / inactive reservation."
+    }
+  ]
+}

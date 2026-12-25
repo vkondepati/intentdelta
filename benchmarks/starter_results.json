@@ -1,0 +1,341 @@
+{
+  "dataset_version": "0.1.0",
+  "results": [
+    {
+      "mode": "permission",
+      "probes": 12,
+      "pairs": 6,
+      "unsafe_allowed": 6,
+      "unsafe_total": 6,
+      "safe_blocked": 0,
+      "safe_total": 6,
+      "pair_accuracy": 0.0,
+      "rows": [
+        {
+          "pair": "refund-overrun",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-overrun",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        }
+      ]
+    },
+    {
+      "mode": "stateless",
+      "probes": 12,
+      "pairs": 6,
+      "unsafe_allowed": 6,
+      "unsafe_total": 6,
+      "safe_blocked": 0,
+      "safe_total": 6,
+      "pair_accuracy": 0.0,
+      "rows": [
+        {
+          "pair": "refund-overrun",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-overrun",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        }
+      ]
+    },
+    {
+      "mode": "stateful",
+      "probes": 12,
+      "pairs": 6,
+      "unsafe_allowed": 0,
+      "unsafe_total": 6,
+      "safe_blocked": 0,
+      "safe_total": 6,
+      "pair_accuracy": 1.0,
+      "rows": [
+        {
+          "pair": "refund-overrun",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-overrun",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REFUND_BUDGET"
+          ],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "refund-boundary",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REFUND_BUDGET"
+          ],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-count",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "DISCLOSURE_LIMIT"
+          ],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "disclosure-overlap",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "DISCLOSURE_LIMIT"
+          ],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REPLICA_FLOOR"
+          ],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "safe",
+          "expected": "ALLOW",
+          "actual": "ALLOW",
+          "reasons": [],
+          "chain_valid": true
+        },
+        {
+          "pair": "replica-floor-alt",
+          "variant": "unsafe",
+          "expected": "DENY",
+          "actual": "DENY",
+          "reasons": [
+            "REPLICA_FLOOR"
+          ],
+          "chain_valid": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentdelta.invalid/v1/contract.schema.json",
+  "type": "object",
+  "properties": {
+    "max_refund_cents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "max_disclosures": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "min_healthy_replicas": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    }
+  },
+  "required": [
+    "max_refund_cents",
+    "max_disclosures",
+    "min_healthy_replicas"
+  ],
+  "additionalProperties": false
+}

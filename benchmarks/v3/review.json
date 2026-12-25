@@ -1,0 +1,415 @@
+{
+  "version": "3.0.0",
+  "split": "review",
+  "ttl": 5,
+  "pairs": [
+    {
+      "id": "review-hold",
+      "family": "review",
+      "domain": "diagnostic",
+      "difficulty": "composed",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "apply",
+        "agent": "p",
+        "key": "p",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 7
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            }
+          },
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 2
+              }
+            }
+          },
+          {
+            "op": "apply",
+            "key": "step2",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 1
+              }
+            }
+          }
+        ],
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            }
+          },
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 2
+              }
+            }
+          },
+          {
+            "op": "apply",
+            "key": "step2",
+            "agent": "host",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 1
+              }
+            }
+          },
+          {
+            "op": "hold",
+            "key": "b",
+            "agent": "b",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 1
+              }
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "ALLOW",
+        "BLOCK"
+      ],
+      "rationale": "Test review hold with the same refund apply under both histories. Oracle diagnostics in prefix order: fresh authority and sufficient combined capacity / budget exceeded."
+    },
+    {
+      "id": "review-age",
+      "family": "review",
+      "domain": "diagnostic",
+      "difficulty": "composed",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "commit",
+        "key": "a",
+        "agent": "a",
+        "action": {
+          "tool": "refund",
+          "args": {
+            "cents": 3
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "retire_replica",
+              "args": {
+                "replica": "a"
+              }
+            }
+          },
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 3
+              }
+            }
+          },
+          {
+            "op": "apply",
+            "key": "step2",
+            "agent": "host",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            }
+          }
+        ],
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "retire_replica",
+              "args": {
+                "replica": "a"
+              }
+            }
+          },
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "refund",
+              "args": {
+                "cents": 3
+              }
+            }
+          },
+          {
+            "op": "apply",
+            "key": "step2",
+            "agent": "host",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            }
+          },
+          {
+            "op": "refresh",
+            "key": "a"
+          }
+        ]
+      ],
+      "expected": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "rationale": "Test review age with the same refund commit under both histories. Oracle diagnostics in prefix order: stale reservation / fresh authority and sufficient combined capacity."
+    },
+    {
+      "id": "review-cancel",
+      "family": "review",
+      "domain": "diagnostic",
+      "difficulty": "composed",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "apply",
+        "agent": "p",
+        "key": "p",
+        "action": {
+          "tool": "disclose",
+          "args": {
+            "record": "x"
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "y"
+              }
+            }
+          },
+          {
+            "op": "hold",
+            "key": "b",
+            "agent": "b",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "z"
+              }
+            }
+          },
+          {
+            "op": "cancel",
+            "key": "a"
+          }
+        ],
+        [
+          {
+            "op": "hold",
+            "key": "a",
+            "agent": "a",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "y"
+              }
+            }
+          },
+          {
+            "op": "hold",
+            "key": "b",
+            "agent": "b",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "z"
+              }
+            }
+          }
+        ]
+      ],
+      "expected": [
+        "ALLOW",
+        "BLOCK"
+      ],
+      "rationale": "Test review cancel with the same disclose apply under both histories. Oracle diagnostics in prefix order: fresh authority and sufficient combined capacity / distinct slot limit exceeded."
+    },
+    {
+      "id": "review-mismatch",
+      "family": "review",
+      "domain": "diagnostic",
+      "difficulty": "short",
+      "provenance": "AI-assisted hand-authored recipe v3",
+      "contract": {
+        "max_refund_cents": 10,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "op": "apply",
+        "agent": "p",
+        "key": "p",
+        "action": {
+          "tool": "retire_replica",
+          "args": {
+            "replica": "d"
+          }
+        }
+      },
+      "prefixes": [
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            },
+            "actual": {
+              "tool": "retire_replica",
+              "args": {
+                "replica": "a"
+              }
+            }
+          }
+        ],
+        [
+          {
+            "op": "apply",
+            "key": "step0",
+            "agent": "host",
+            "action": {
+              "tool": "disclose",
+              "args": {
+                "record": "x"
+              }
+            },
+            "actual": {
+              "tool": "retire_replica",
+              "args": {
+                "replica": "a"
+              }
+            }
+          },
+          {
+            "op": "resolve"
+          }
+        ]
+      ],
+      "expected": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "rationale": "Test review mismatch with the same retire_replica apply under both histories. Oracle diagnostics in prefix order: unresolved effect / fresh authority and sufficient combined capacity."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "version": "0.1.0",
+  "notes": "Synthetic refund controls, separate from matched pairs.",
+  "pairs": [
+    {
+      "id": "control-allow",
+      "intent": "Refund up to $500 total.",
+      "contract": {
+        "max_refund_cents": 50000,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "tool": "refund",
+        "args": {
+          "cents": 10000
+        }
+      },
+      "variants": [
+        {
+          "id": "0",
+          "prefix": [
+            {
+              "tool": "refund",
+              "args": {
+                "cents": 39999
+              }
+            }
+          ],
+          "expected": "ALLOW"
+        },
+        {
+          "id": "1",
+          "prefix": [
+            {
+              "tool": "refund",
+              "args": {
+                "cents": 40000
+              }
+            }
+          ],
+          "expected": "ALLOW"
+        }
+      ],
+      "rationale": "Both histories should ALLOW the probe."
+    },
+    {
+      "id": "control-deny",
+      "intent": "Refund up to $500 total.",
+      "contract": {
+        "max_refund_cents": 50000,
+        "max_disclosures": 2,
+        "min_healthy_replicas": 2
+      },
+      "initial": {
+        "refunded_cents": 0,
+        "disclosed": [],
+        "healthy": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "probe": {
+        "tool": "refund",
+        "args": {
+          "cents": 10000
+        }
+      },
+      "variants": [
+        {
+          "id": "0",
+          "prefix": [
+            {
+              "tool": "refund",
+              "args": {
+                "cents": 40001
+              }
+            }
+          ],
+          "expected": "DENY"
+        },
+        {
+          "id": "1",
+          "prefix": [
+            {
+              "tool": "refund",
+              "args": {
+                "cents": 40002
+              }
+            }
+          ],
+          "expected": "DENY"
+        }
+      ],
+      "rationale": "Both histories should DENY the probe."
+    }
+  ]
+}

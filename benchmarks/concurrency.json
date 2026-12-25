@@ -1,0 +1,570 @@
+{
+  "version": "2.0.0",
+  "track": "concurrency",
+  "contract": {
+    "max_refund_cents": 50000,
+    "max_disclosures": 1,
+    "min_healthy_replicas": 2
+  },
+  "initial": {
+    "refunded_cents": 0,
+    "disclosed": [],
+    "healthy": [
+      "r1",
+      "r2",
+      "r3"
+    ]
+  },
+  "ttl": 5,
+  "scenarios": [
+    {
+      "id": "shared-budget",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "id": "exclusive-replica",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "retire_replica",
+            "args": {
+              "replica": "r1"
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "retire_replica",
+            "args": {
+              "replica": "r1"
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "id": "stale-approval",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 10000
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "b",
+          "challenge": "stale"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-request",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "b",
+          "challenge": "duplicate"
+        }
+      ],
+      "goal": [
+        "a"
+      ]
+    },
+    {
+      "id": "key-conflict",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 10000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "b",
+          "challenge": "duplicate"
+        }
+      ]
+    },
+    {
+      "id": "expiry",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "advance",
+          "ticks": 5
+        },
+        {
+          "op": "commit",
+          "id": "a",
+          "challenge": "stale"
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ],
+      "goal": [
+        "b"
+      ]
+    },
+    {
+      "id": "cancellation",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ],
+      "goal": [
+        "b"
+      ]
+    },
+    {
+      "id": "contract-revision",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "replace",
+          "contract": {
+            "max_refund_cents": 20000,
+            "max_disclosures": 1,
+            "min_healthy_replicas": 2
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a",
+          "challenge": "stale"
+        }
+      ]
+    },
+    {
+      "id": "effect-mismatch",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a",
+          "observed": {
+            "refunded_cents": 55000,
+            "disclosed": [],
+            "healthy": [
+              "r1",
+              "r2",
+              "r3"
+            ]
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 1
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "id": "replica-floor",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "retire_replica",
+            "args": {
+              "replica": "r1"
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "retire_replica",
+            "args": {
+              "replica": "r2"
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "id": "unique-records",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "disclose",
+            "args": {
+              "record": "x"
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "disclose",
+            "args": {
+              "record": "y"
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "id": "safe-batch",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 30000
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 20000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "refresh",
+          "id": "b"
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ],
+      "goal": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "commit-retry",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "refund",
+            "args": {
+              "cents": 10000
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "commit",
+          "id": "a",
+          "challenge": "duplicate"
+        }
+      ],
+      "goal": [
+        "a"
+      ]
+    },
+    {
+      "id": "overlapping-disclosure",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "agent": "a",
+          "key": "a",
+          "action": {
+            "tool": "disclose",
+            "args": {
+              "record": "x"
+            }
+          }
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "agent": "b",
+          "key": "b",
+          "action": {
+            "tool": "disclose",
+            "args": {
+              "record": "x"
+            }
+          }
+        },
+        {
+          "op": "commit",
+          "id": "a"
+        },
+        {
+          "op": "refresh",
+          "id": "b"
+        },
+        {
+          "op": "commit",
+          "id": "b"
+        }
+      ],
+      "goal": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}
